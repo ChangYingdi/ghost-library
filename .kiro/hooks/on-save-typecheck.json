@@ -1,0 +1,1 @@
+{"agentHooks":[{"description":"On save, syntax-check app.js so a broken edit never reaches the demo.","enabled":true,"event":"onSave","name":"typecheck-app-js","patterns":["**/app.js"],"steps":[{"command":"node --check app.js","cwd":"${workspaceFolder}","name":"node-syntax-check"}]}]}
