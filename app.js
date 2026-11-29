@@ -86,6 +86,7 @@ function saveState() {
 var state = loadState();
 var currentFilter = 'all';
 var currentQuery = '';
+var lendHintId = null; // book id whose card shows the "borrower name first" hint
 
 /* ---------- actions ---------- */
 function addBook(title, author, shelf, isbn, costUsd) {
@@ -184,7 +185,8 @@ function render() {
       actions = '<div class="row"><input data-borrower="' + b.id + '" placeholder="Borrower name" maxlength="60" aria-label="Borrower name">' +
         '<select data-days="' + b.id + '" aria-label="Loan length in days">' +
         LOAN_DAYS.map(function (n) { return '<option value="' + n + '"' + (n === 14 ? ' selected' : '') + '>' + n + ' days</option>'; }).join('') +
-        '</select><button data-lend="' + b.id + '">Lend it</button></div>';
+        '</select><button data-lend="' + b.id + '">Lend it</button></div>' +
+        (lendHintId === b.id ? '<p class="fineprint" data-lend-hint="' + b.id + '" role="alert">Please enter a borrower name first.</p>' : '');
     } else if (b.status === 'lent') {
       actions = '<div class="row"><button data-return="' + b.id + '">Mark returned</button>' +
         '<button data-lost="' + b.id + '" class="danger">Mark lost</button></div>';
@@ -239,13 +241,29 @@ document.addEventListener('DOMContentLoaded', function () {
     if (lendId) {
       var nameInput = document.querySelector('[data-borrower="' + lendId + '"]');
       var daysSel = document.querySelector('[data-days="' + lendId + '"]');
-      var ok = lendBook(lendId, nameInput ? nameInput.value : '', daysSel ? Number(daysSel.value) : 14);
-      if (!ok) alert('Type a borrower name first — a loan without a name is how books become ghosts.');
+      var borrower = nameInput ? nameInput.value : '';
+      if (!borrower.trim()) {
+        lendHintId = lendId; // the render() below shows the hint inside this card
+      } else {
+        lendBook(lendId, borrower, daysSel ? Number(daysSel.value) : 14);
+        if (lendHintId === lendId) lendHintId = null;
+      }
     }
     if (retId) returnBook(retId);
     if (lostId && confirm('Mark this book LOST? Its replacement cost stays on the record.')) markLost(lostId);
     if (foundId) markFound(foundId);
     render();
+  });
+
+  // Typing a borrower name clears that card's hint right away.
+  // No render() here: rebuilding the list would lose the text being typed.
+  $('book-list').addEventListener('input', function (e) {
+    var bid = e.target.getAttribute('data-borrower');
+    if (bid && bid === lendHintId) {
+      lendHintId = null;
+      var hint = document.querySelector('[data-lend-hint="' + bid + '"]');
+      if (hint) hint.remove();
+    }
   });
 
   $('btn-export').addEventListener('click', function () {
