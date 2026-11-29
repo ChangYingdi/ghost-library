@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ghost Library — the card catalogue, back from the dead. Lend a book, stamp a due date, get it back. Kiroween 2026, Frankenstein category.">
+<meta name="theme-color" content="#0d1f16">
+<title>Ghost Library — The Lending Crypt</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">Kiroween 2026 &middot; Frankenstein &middot; Built with Kiro</p>
+  <h1>Ghost Library</h1>
+  <p class="tagline">The card catalogue, back from the dead. Lend a book, stamp a due date, get it back.</p>
+  <p class="hint">No sign-up. No server. No API key. Your books never leave this browser.</p>
+</header>
+
+<main>
+  <section class="stats" aria-label="Library statistics">
+    <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">books on the shelf</span></div>
+    <div class="stat"><span class="stat-num" id="stat-available">0</span><span class="stat-label">available</span></div>
+    <div class="stat"><span class="stat-num" id="stat-lent">0</span><span class="stat-label">out on loan</span></div>
+    <div class="stat"><span class="stat-num" id="stat-overdue">0</span><span class="stat-label">overdue</span></div>
+    <div class="stat"><span class="stat-num" id="stat-value">$0</span><span class="stat-label">replacement value (USD)</span></div>
+  </section>
+
+  <section class="panel" aria-label="Add a book">
+    <h2>Add a book to the catalogue</h2>
+    <form id="add-form">
+      <label>Title <input id="f-title" required maxlength="120" placeholder="e.g. Frankenstein"></label>
+      <label>Author <input id="f-author" required maxlength="80" placeholder="e.g. Mary Shelley"></label>
+      <label>Shelf
+        <select id="f-shelf">
+          <option>A</option><option>B</option><option>C</option>
+          <option>D</option><option>E</option><option>F</option>
+        </select>
+      </label>
+      <label>ISBN (optional) <input id="f-isbn" maxlength="20" placeholder="9780141439471"></label>
+      <label>Replacement cost, USD (optional) <input id="f-cost" type="number" min="0" step="0.01" placeholder="10"></label>
+      <button type="submit">Add to shelf</button>
+    </form>
+    <p class="fineprint" id="add-msg" role="status"></p>
+  </section>
+
+  <section class="panel" aria-label="Search and filter">
+    <h2>The catalogue</h2>
+    <div class="controls">
+      <label class="grow">Search <input id="q" type="search" placeholder="Title, author, borrower, or shelf…"></label>
+      <div class="filters" role="group" aria-label="Filter by status">
+        <button data-filter="all" class="active">All</button>
+        <button data-filter="available">Available</button>
+        <button data-filter="lent">Out on loan</button>
+        <button data-filter="overdue">Overdue</button>
+        <button data-filter="lost">Lost</button>
+      </div>
+    </div>
+    <div id="book-list" class="cards"></div>
+    <p class="fineprint" id="list-msg" role="status"></p>
+  </section>
+
+  <section class="panel" aria-label="Loan history">
+    <h2>Loan history</h2>
+    <ol id="history" class="history"></ol>
+    <p class="fineprint">Newest first. History is stored with your books, in this browser only.</p>
+  </section>
+
+  <section class="panel" aria-label="Take your library with you">
+    <h2>Take your library with you</h2>
+    <div class="actions">
+      <button id="btn-export">Export JSON</button>
+      <button id="btn-import">Import JSON</button>
+      <input id="import-file" type="file" accept="application/json" hidden>
+      <button id="btn-print">Print a due-date slip</button>
+      <button id="btn-reset" class="danger">Reset to the 12 seed books</button>
+    </div>
+    <p class="fineprint">Export / import is the whole backup system: there is no account to lose.
+    The print slip lists every book currently out on loan, with borrower and due date.</p>
+    <p class="fineprint" id="io-msg" role="status"></p>
+  </section>
+
+  <section class="panel slip" id="slip" aria-label="Due-date slip">
+    <h2>Due-date slip</h2>
+    <p class="fineprint">Print this section only. It lists books out on loan right now.</p>
+    <div id="slip-body"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Ghost Library — Kiroween 2026, Frankenstein. MIT License. Built with Kiro (specs, steering, hooks in <code>/.kiro</code>).</p>
+  <p>Seed books are public-domain classics. Replacement costs are example values in USD.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

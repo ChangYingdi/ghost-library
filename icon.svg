@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ghost Library icon: a ghost reading a book">
+  <rect width="512" height="512" rx="96" fill="#0d1f16"/>
+  <path d="M256 84c-52 0-88 38-88 92v176c0 22 12 34 26 34 10 0 17-6 20-16 2-8 5-12 12-12s10 4 12 12c3 10 10 16 20 16s17-6 20-16c2-8 5-12 12-12s10 4 12 12c3 10 10 16 20 16 14 0 26-12 26-34V176c0-54-40-92-92-92z" fill="#f2ead8"/>
+  <circle cx="224" cy="176" r="14" fill="#0d1f16"/>
+  <circle cx="288" cy="176" r="14" fill="#0d1f16"/>
+  <path d="M232 214c14 12 34 12 48 0" stroke="#0d1f16" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <rect x="156" y="392" width="200" height="14" rx="7" fill="#e8a33d"/>
+  <rect x="186" y="418" width="140" height="10" rx="5" fill="#7fc98f"/>
+</svg>
