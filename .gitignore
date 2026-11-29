@@ -1,0 +1,6 @@
+# Ghost Library .gitignore
+# IMPORTANT: never ignore .kiro — Kiroween rules require /.kiro at the repo root.
+node_modules/
+.DS_Store
+*.log
+dist/
