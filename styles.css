@@ -1,0 +1,71 @@
+/* Ghost Library — card-catalogue design.
+   Haunted, but readable: dark green-black, amber stamps, large type.
+   No emoji as UI icons; status is a text stamp. */
+:root {
+  --bg: #0d1f16;
+  --panel: #12291d;
+  --panel-2: #0a1810;
+  --ink: #f2ead8;
+  --muted: #b9c4ae;
+  --amber: #e8a33d;
+  --red: #e0564b;
+  --green: #7fc98f;
+  --line: #2c4a38;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.masthead { max-width: 960px; margin: 0 auto; padding: 32px 16px 8px; }
+.eyebrow { color: var(--amber); letter-spacing: .12em; text-transform: uppercase; font-size: 13px; margin: 0 0 8px; }
+h1 { font-size: 44px; line-height: 1.05; margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; }
+.tagline { font-size: 19px; margin: 0 0 6px; }
+.hint { color: var(--muted); margin: 0; }
+main { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+h2 { font-family: Georgia, "Times New Roman", serif; margin: 0 0 12px; font-size: 22px; }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; }
+.stat-num { display: block; font-size: 26px; font-weight: 700; color: var(--amber); }
+.stat-label { font-size: 13px; color: var(--muted); }
+form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+label { display: grid; gap: 4px; font-size: 14px; }
+input, select, button { font: inherit; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); }
+button { background: var(--amber); color: #1a1206; border-color: var(--amber); font-weight: 700; cursor: pointer; }
+button.danger { background: transparent; color: var(--red); border-color: var(--red); }
+button.active { outline: 2px solid var(--ink); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
+.controls .grow { flex: 1; min-width: 220px; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { background: transparent; color: var(--ink); border-color: var(--line); font-weight: 400; }
+.filters button.active { background: var(--amber); color: #1a1206; border-color: var(--amber); font-weight: 700; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.card h3 { margin: 0 0 4px; font-size: 18px; font-family: Georgia, serif; }
+.card p { margin: 2px 0; color: var(--muted); font-size: 14px; }
+.stamp { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: 2px solid currentColor; border-radius: 4px; padding: 1px 6px; margin: 6px 0; }
+.stamp.available { color: var(--green); }
+.stamp.lent { color: var(--amber); }
+.stamp.overdue { color: var(--red); }
+.stamp.lost { color: var(--red); }
+.card .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.card .row button { padding: 6px 9px; font-size: 14px; }
+.card .row input, .card .row select { padding: 6px 8px; font-size: 14px; }
+.history { margin: 0; padding-left: 20px; }
+.history li { margin: 4px 0; color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.fineprint { color: var(--muted); font-size: 14px; }
+footer { max-width: 960px; margin: 0 auto; padding: 8px 16px 32px; color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  form { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  h1 { font-size: 34px; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  body * { visibility: hidden; }
+  #slip, #slip * { visibility: visible; }
+  #slip { position: absolute; left: 0; top: 0; width: 100%; border: none; background: #fff; color: #000; }
+}
