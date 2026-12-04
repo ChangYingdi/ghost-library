@@ -114,23 +114,14 @@ due-date calendar, for physical books lent to real people.
 
 See [docs/TEAM_PLAN.md](docs/TEAM_PLAN.md) for the 5-day plan (Nov 29 – Dec 4).
 
-## What the judges still need from us (not done by this skeleton)
+## Status
 
-- [ ] Push this folder to a **public GitHub repo** (not GitLab / Bitbucket), MIT
-  license visible, `/.kiro` at the root.
-- [ ] Deploy the working app (GitHub Pages / Netlify) and put the URL in Devpost.
-- [ ] Record the **public YouTube demo video, under 3 minutes**, using
-      `docs/DEMO_SCRIPT.md`.
-- [ ] Enter the submission on Devpost (`https://kiroween.devpost.com/`),
-      category **Frankenstein**, before **Dec 5, 2026, 06:00 Beijing time**.
-- [ ] Kiro credits: registered participants can request 4,000 free Kiro credits on
-      the Devpost Resources tab by **Dec 1, 12:00 PM Pacific Time** — dad must do
-      this himself if he wants the credits; it needs his Kiro / AWS account.
-- [ ] Region check: China is **not** on the Kiroween exclusion list, but some Kiro
-      features / models may be region-limited — verify on the official rules page
-      before submitting; if a Kiro feature is blocked, note it in the write-up
-      rather than guessing.
+- Public repository with the MIT license and `/.kiro` at the root — this repo.
+- Working app deployed on GitHub Pages:
+  https://changyingdi.github.io/ghost-library/ (no login needed).
+  - Demo video (2 min 30 s, public): https://youtu.be/P6aoQEd43TA
+  - Entered on Devpost for Kiroween, category **Frankenstein**.
 
-## License
+  ## License
 
-MIT — see [LICENSE](LICENSE).
+  MIT — see [LICENSE](LICENSE).
