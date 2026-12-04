@@ -5,7 +5,8 @@
 ## Spec-first development
 EN: We wrote the spec before the code. `.kiro/specs/ghost-library/` holds
 `requirements.md` (what the app must do), `design.md` (data model, state
-machine, overdue math), and `tasks.md` (the 5-day plan). Every feature in the
+machine, overdue math), and `tasks.md` (the build task list; the 5-day plan
+itself is docs/TEAM_PLAN.md). Every feature in the
 app traces back to a numbered requirement.
 ZH: 我们先写规范、再写代码。`.kiro/specs/ghost-library/` 里有 `requirements.md`（应用必须做什么）、`design.md`（数据模型、状态机、逾期计算）和 `tasks.md`（5 天计划）。应用里的每个功能都能对应到一条编号需求。
 
